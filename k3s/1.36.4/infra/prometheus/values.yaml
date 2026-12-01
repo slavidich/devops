@@ -26,7 +26,12 @@ grafana:
       - hosts:
           - grafana.slavidich.duckdns.org
 
+# Отключены вместе с Prometheus: для их авторизации нужен его токен.
+kubernetesServiceMonitors:
+  enabled: false
+
 prometheus:
+  enabled: false
   prometheusSpec:
     retention: 7d
     storageSpec:
